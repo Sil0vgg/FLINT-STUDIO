@@ -7,11 +7,11 @@
 **A friendly programming language, and the IDE built for it.**<br>
 Make games, websites and styled desktop apps. Press <kbd>F5</kbd> and watch it run.
 
-[!\[CI](https://github.com/Sil0vgg/FLINT-STUDIO/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR-GITHUB-USERNAME/FLINT-STUDIO/actions/workflows/ci.yml)
-[!\[Release](https://img.shields.io/github/v/release/Sil0vgg/FLINT-STUDIO?color=6B8AB8)](https://github.com/YOUR-GITHUB-USERNAME/FLINT-STUDIO/releases/latest)
+[!\[CI](https://github.com/Sil0vgg/FLINT-STUDIO/actions/workflows/ci.yml/badge.svg)](https://github.com/Sil0vgg/FLINT-STUDIO/actions/workflows/ci.yml)
+[!\[Release](https://img.shields.io/github/v/release/Sil0vgg/FLINT-STUDIO?color=6B8AB8)](https://github.com/Sil0vgg/FLINT-STUDIO/releases/latest)
 [!\[License: MIT](https://img.shields.io/badge/license-MIT-6B8AB8.svg)](LICENSE.txt)
 
-[**Interactive guide**](https://YOUR-GITHUB-USERNAME.github.io/FLINT-STUDIO/)  ·  [Download](https://github.com/YOUR-GITHUB-USERNAME/FLINT-STUDIO/releases/latest)  ·  [Module reference](docs/modules.md)  ·  [Contributing](CONTRIBUTING.md)
+[**Interactive guide**](https://Sil0vgg.github.io/FLINT-STUDIO/)  ·  [Download](https://github.com/Sil0vgg/FLINT-STUDIO/releases/latest)  ·  [Module reference](docs/modules.md)  ·  [Contributing](CONTRIBUTING.md)
 
 <img src="docs/img/studio-editor.png" width="860" alt="FLINT Studio: smart completions and live error checking">
 
@@ -30,7 +30,7 @@ It installs FLINT Studio, puts `flint` on your PATH and gives `.FLINT` files the
 <details><summary>Other ways to install</summary>
 
 * **PowerShell, verifies a checksum:** `irm https://raw.githubusercontent.com/Sil0vgg/FLINT-STUDIO/main/install.ps1 | iex`
-* **Installer with clicks:** download `FLINTInstaller.exe` from [Releases](https://github.com/YOUR-GITHUB-USERNAME/FLINT-STUDIO/releases/latest).
+* **Installer with clicks:** download `FLINTInstaller.exe` from [Releases](https://github.com/Sil0vgg/FLINT-STUDIO/releases/latest).
 * **Portable:** unzip `FLINT-Studio-portable.zip` and run `FLINTStudio.exe`.
 * **With Python 3.10+ (any OS):** `pip install git+https://github.com/Sil0vgg/FLINT-STUDIO.git` gives you `flint` and `flint-studio`.
 * **From source:** see [Building](#building-from-source).
