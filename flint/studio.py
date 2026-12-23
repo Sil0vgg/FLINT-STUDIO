@@ -755,36 +755,63 @@ class Studio:
             self.q.put(("data", p, dec.decode(b)))
         self.q.put(("done", p, p.wait()))
 
-    def poll(self):
+        def poll(self):
         try:
             while True:
                 kind, p, val = self.q.get_nowait()
-                if kind == "search": self.show_search(val)
+
+                if kind == "search":
+                    self.show_search(val)
+
                 elif kind == "data" and p is self.proc:
                     self.out_text.append(val)
+
                     for line in val.splitlines(True):
-                        self.out_write(line, "err" if line.startswith(("error:", "  -->", "  hint:")) else None)
-                elif kind == "done" and p is self.proc: self.finish(val)
+                        self.out_write(
+                            line,
+                            "err" if line.startswith(
+                                ("error:", "  -->", "  hint:")
+                            ) else None
+                        )
+
+                elif kind == "done" and p is self.proc:
+                    self.finish(val)
+
         except queue.Empty:
             pass
+
         try:
             while True:
                 name, key, token, result = self.iq.get_nowait()
                 ed = self.by_id.get(key)
-                if ed is None or ed not in self.editors_: continue
-                if "crash" in result: self.status("Language service error: " + result["crash"]); continue
-                if name == "diag": ed.apply_diag(result); self.refresh_problems()
-                else: ed.on_completion(token, result)
+
+                if ed is None or ed not in self.editors_:
+                    continue
+
+                if "crash" in result:
+                    self.status(
+                        "Language service error: " + result["crash"]
+                    )
+                    continue
+
+                if name == "diag":
+                    ed.apply_diag(result)
+                    self.refresh_problems()
+                else:
+                    ed.on_completion(token, result)
+
         except queue.Empty:
             pass
+
         self.root.after(25, self.poll)
 
-                def finish(self, code):
+    def finish(self, code):
         txt = "".join(self.out_text)
 
         # Normalize Windows and Unix line endings.
         txt = txt.replace("\r\n", "\n").replace("\r", "\n")
 
+        # Extract the error, file location, line and optional hint.
         pattern = (
             r"error: (.*)\n"
             r"\s+--> (.*):(\d+)"
@@ -819,17 +846,25 @@ class Studio:
 
     def stop(self):
         if self.proc and self.proc.poll() is None:
-            self.proc.kill(); self.out_write("\n[stopped]\n", "dim"); self.btn_run.retext("▶  Run")
+            self.proc.kill()
+            self.out_write("\n[stopped]\n", "dim")
+            self.btn_run.retext("▶  Run")
+
         self.proc = None
 
     def send_stdin(self, _e):
         if self.proc and self.proc.poll() is None:
             s = self.stdin.get()
-            try: self.proc.stdin.write((s + "\n").encode()); self.proc.stdin.flush()
-            except OSError: pass
-            self.out_write(s + "\n", "dim")
-        self.stdin.delete(0, "end")
 
+            try:
+                self.proc.stdin.write((s + "\n").encode())
+                self.proc.stdin.flush()
+            except OSError:
+                pass
+
+            self.out_write(s + "\n", "dim")
+
+        self.stdin.delete(0, "end")
 
 def enable_dpi_awareness():
     if os.name != "nt": return
