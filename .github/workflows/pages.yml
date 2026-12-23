@@ -1,0 +1,48 @@
+name: Deploy FLINT Guide
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "docs/guide/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Deploy Documentation
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Verify guide exists
+        run: |
+          test -f docs/guide/index.html
+
+      - name: Upload guide
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs/guide
+
+      - name: Deploy guide
+        id: deployment
+        uses: actions/deploy-pages@v4
