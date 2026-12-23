@@ -779,7 +779,7 @@ class Studio:
             pass
         self.root.after(25, self.poll)
 
-            def finish(self, code):
+                def finish(self, code):
         txt = "".join(self.out_text)
 
         # Normalize Windows and Unix line endings.
