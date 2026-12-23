@@ -9,7 +9,7 @@ Make games, websites and styled desktop apps. Press <kbd>F5</kbd> and watch it r
 
 [!\[CI](https://github.com/Sil0vgg/FLINT-STUDIO/actions/workflows/ci.yml/badge.svg)](https://github.com/Sil0vgg/FLINT-STUDIO/actions/workflows/ci.yml)
 [!\[Release](https://img.shields.io/github/v/release/Sil0vgg/FLINT-STUDIO?color=6B8AB8)](https://github.com/Sil0vgg/FLINT-STUDIO/releases/latest)
-[!\[License: MIT](https://img.shields.io/badge/license-MIT-6B8AB8.svg)](LICENSE.txt)
+[!\[License: MIT](https://img.shields.io/badge/license-MIT-6B8AB8.svg)]
 
 [**Interactive guide**](https://Sil0vgg.github.io/FLINT-STUDIO/)  ·  [Download](https://github.com/Sil0vgg/FLINT-STUDIO/releases/latest)  ·  [Module reference](docs/modules.md)  ·  [Contributing](CONTRIBUTING.md)
 
