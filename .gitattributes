@@ -1,15 +1,40 @@
+# Default text handling
 * text=auto
-*.FLINT text
-*.py text
-*.md text
-*.html text
-*.yml text
-*.yaml text
-*.toml text
+
+# Source files
+*.py text eol=lf
+*.FLINT text eol=lf
+*.md text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.toml text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.xml text eol=lf
+*.txt text eol=lf
+*.cfg text eol=lf
+*.ini text eol=lf
+
+# Windows scripts
 *.bat text eol=crlf
 *.cmd text eol=crlf
 *.ps1 text eol=crlf
+
+# Installer files
+*.iss text eol=lf
+
+# Binary assets
 *.ico binary
 *.png binary
 *.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
 *.wav binary
+*.mp3 binary
+*.exe binary
+*.dll binary
+*.zip binary
+*.7z binary
