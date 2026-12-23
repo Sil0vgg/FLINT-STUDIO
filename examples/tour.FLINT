@@ -1,0 +1,38 @@
+# A quick tour of FLINT
+import math
+
+name = "Sil0v"
+age: integer = 18
+print("Hello, " + name, age)
+
+function greet(who, greeting = "Hello"):
+    return greeting + ", " + who
+
+print(greet("world"))
+print(greet("world", greeting = "Hey"))
+
+class Player:
+    health = 100
+    name = ""
+
+    function init(n):
+        name = n
+
+    function damage(amount):
+        health -= amount
+
+p = Player("Sil0v")
+p.damage(25)
+print(p.name, p.health)
+
+scores = [10, 20, 30]
+scores.push(40)
+total = 0
+for s in scores:
+    total += s
+print("total:", total, "sqrt:", math.sqrt(16))
+
+try:
+    x = 1 / 0
+catch e:
+    print("caught:", e)

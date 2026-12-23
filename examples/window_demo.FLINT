@@ -1,0 +1,6 @@
+# Windows only: opens a real native window.
+import windows
+
+win = windows.create_window(title = "Hello from FLINT", width = 480, height = 240)
+win.set_text("This is a native Windows window")
+win.run()

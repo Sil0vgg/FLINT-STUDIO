@@ -1,0 +1,20 @@
+name = "Sil0v"
+print("Hello, " + name)
+
+function fib(n):
+    if n < 2:
+        return n
+    return fib(n - 1) + fib(n - 2)
+
+print(fib(20))
+
+class Player:
+    health = 100
+    name = "Player"
+
+    function damage(amount):
+        health -= amount
+
+player = Player()
+player.damage(25)
+print(player.health)

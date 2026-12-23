@@ -1,0 +1,17 @@
+# Windows only: reads real system information through the built-in `windows` module.
+import windows
+
+os = windows.get_os_version()
+print(os["name"], "build", os["build"])
+
+cpu = windows.get_cpu_info()
+print(cpu["name"], "-", cpu["logical_cores"], "logical cores")
+
+mem = windows.get_memory_info()
+gb = 1024 * 1024 * 1024
+print("RAM:", round(mem["used_physical"] / gb, 1), "GB used of", round(mem["total_physical"] / gb, 1), "GB")
+
+screen = windows.get_screen_resolution()
+print("Screen:", screen["width"], "x", screen["height"], "at", screen["scale_percent"], "% scale")
+
+print("Running processes:", length(windows.get_processes()))
