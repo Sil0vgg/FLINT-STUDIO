@@ -4,7 +4,7 @@ Thanks for helping! Small fixes and big ideas are both welcome.
 
 ## Set up
 ```bash
-git clone https://github.com/YOUR-GITHUB-USERNAME/FLINT-STUDIO.git
+git clone https://github.com/Sil0vgg/FLINT-STUDIO.git
 cd FLINT-STUDIO
 python -m unittest discover -s tests -v
 ```
@@ -35,5 +35,5 @@ git tag v0.4.0 && git push origin v0.4.0
 ```
 The **Release** workflow builds `FLINTInstaller.exe`, its SHA-256 file and a portable zip, and attaches them to a GitHub Release.
 
-## Replacing the `YOUR-GITHUB-USERNAME` placeholder
+## Replacing the `Sil0vgg` placeholder
 `python tools/set_owner.py <your-username>` updates every link, badge and script in one go.
