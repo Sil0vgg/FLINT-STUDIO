@@ -779,10 +779,10 @@ class Studio:
             pass
         self.root.after(25, self.poll)
 
-        def finish(self, code):
+            def finish(self, code):
         txt = "".join(self.out_text)
 
-        # Normalize Windows and Unix line endings before parsing.
+        # Normalize Windows and Unix line endings.
         txt = txt.replace("\r\n", "\n").replace("\r", "\n")
 
         pattern = (
@@ -797,7 +797,7 @@ class Studio:
             message = match.group(1)
 
             if match.group(4):
-                message += f"   — {match.group(4)}"
+                message += " — " + match.group(4)
 
             self.run_problem = (
                 self.run_file,
