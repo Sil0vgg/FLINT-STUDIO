@@ -1,0 +1,55 @@
+name: Build and Release FLINT
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Build Windows Release
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Inno Setup
+        run: choco install innosetup --yes --no-progress
+
+      - name: Build FLINT
+        shell: cmd
+        run: |
+          set FLINT_SKIP_TESTS=1
+          build_windows.bat
+
+      - name: Create portable ZIP
+        shell: pwsh
+        run: |
+          Compress-Archive -Path release/FLINTStudio -DestinationPath release/FLINTStudio-Portable.zip -Force
+
+      - name: Verify release files
+        shell: pwsh
+        run: |
+          if (!(Test-Path "release/FLINTInstaller.exe")) {
+            throw "FLINTInstaller.exe was not created."
+          }
+          if (!(Test-Path "release/FLINTStudio-Portable.zip")) {
+            throw "Portable ZIP was not created."
+          }
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            release/FLINTInstaller.exe
+            release/FLINTStudio-Portable.zip
