@@ -19,7 +19,7 @@
 
 <br>
 
-## Install (Windows 10/11)
+### Install (Windows 10/11)
 
 Paste this into **Command Prompt**:
 
