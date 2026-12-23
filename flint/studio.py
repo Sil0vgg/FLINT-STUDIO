@@ -747,15 +747,19 @@ class Studio:
         self.status("Running " + ed.title); self.btn_run.retext("● Running")
         threading.Thread(target=self.reader, args=(p,), daemon=True).start()
 
-    def reader(self, p):
+        def reader(self, p):
         dec = codecs.getincrementaldecoder("utf-8")("replace")
+
         while True:
             b = p.stdout.read1(4096)
-            if not b: break
+            if not b:
+                break
+
             self.q.put(("data", p, dec.decode(b)))
+
         self.q.put(("done", p, p.wait()))
 
-        def poll(self):
+    def poll(self):
         try:
             while True:
                 kind, p, val = self.q.get_nowait()
@@ -843,15 +847,6 @@ class Studio:
         self.status("Finished" if code == 0 else "Failed")
         self.btn_run.retext("▶  Run")
         self.proc = None
-
-    def stop(self):
-        if self.proc and self.proc.poll() is None:
-            self.proc.kill()
-            self.out_write("\n[stopped]\n", "dim")
-            self.btn_run.retext("▶  Run")
-
-        self.proc = None
-
     def send_stdin(self, _e):
         if self.proc and self.proc.poll() is None:
             s = self.stdin.get()
