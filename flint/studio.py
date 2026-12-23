@@ -747,7 +747,7 @@ class Studio:
         self.status("Running " + ed.title); self.btn_run.retext("● Running")
         threading.Thread(target=self.reader, args=(p,), daemon=True).start()
 
-        def reader(self, p):
+            def reader(self, p):
         dec = codecs.getincrementaldecoder("utf-8")("replace")
 
         while True:
@@ -811,11 +811,8 @@ class Studio:
 
     def finish(self, code):
         txt = "".join(self.out_text)
-
-        # Normalize Windows and Unix line endings.
         txt = txt.replace("\r\n", "\n").replace("\r", "\n")
 
-        # Extract the error, file location, line and optional hint.
         pattern = (
             r"error: (.*)\n"
             r"\s+--> (.*):(\d+)"
@@ -847,6 +844,7 @@ class Studio:
         self.status("Finished" if code == 0 else "Failed")
         self.btn_run.retext("▶  Run")
         self.proc = None
+      
     def send_stdin(self, _e):
         if self.proc and self.proc.poll() is None:
             s = self.stdin.get()
