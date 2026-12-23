@@ -13,33 +13,36 @@
     <a href="CONTRIBUTING.md">Contributing</a>
   </p>   <img src="docs/img/studio-editor.png" width="860" alt="FLINT Studio: smart completions and live error checking">
 </div> <br>
-Install (Windows 10/11)
+## Install (Windows 10/11)
+
 Paste this into Command Prompt:
 
 curl -L -o "%TEMP%\FLINTInstaller.exe" https://github.com/Sil0vgg/FLINT-STUDIO/releases/latest/download/FLINTInstaller.exe && "%TEMP%\FLINTInstaller.exe" /SILENT /TASKS="addtopath,assoc,desktopicon"
+
 It installs FLINT Studio, puts flint on your PATH and gives .FLINT files their icon. Open a new terminal and try flint version.
 
-<details>
-<summary><b>Other ways to install</b></summary>
-<br>
-PowerShell, verifies a checksum:
+Other ways to install:
 
-irm https://raw.githubusercontent.com/Sil0vgg/FLINT-STUDIO/main/install.ps1 | iex
-Installer with clicks: download FLINTInstaller.exe from Releases.
+- PowerShell, verifies a checksum:
+  irm https://raw.githubusercontent.com/Sil0vgg/FLINT-STUDIO/main/install.ps1 | iex
 
-Portable: unzip FLINT-Studio-portable.zip and run FLINTStudio.exe.
+- Installer with clicks: download FLINTInstaller.exe from:
+  https://github.com/Sil0vgg/FLINT-STUDIO/releases/latest
 
-With Python 3.10+ (any OS):
+- Portable: unzip FLINT-Studio-portable.zip and run FLINTStudio.exe.
 
-pip install git+https://github.com/Sil0vgg/FLINT-STUDIO.git
-gives you flint and flint-studio.
+- With Python 3.10+ (any OS):
+  pip install git+https://github.com/Sil0vgg/FLINT-STUDIO.git
 
-From source: see Building from source.
+  Gives you flint and flint-studio.
+
+- From source: see Building from source.
 
 Windows SmartScreen may warn about a new app from a small publisher: More info → Run anyway.
 
-</details>
-A taste of FLINT
+
+## A taste of FLINT
+
 import graphics
 
 win = graphics.window("Hello Game", 480, 320)
@@ -52,45 +55,78 @@ while win.is_open():
         x += 200 * dt
     win.circle(x, 160, 20, "#6B8AB8")
     dt = win.present(60)
-🎮 Games	🌐 Websites	🪟 Desktop apps
-<img src="docs/img/game.png" width="250" alt="Game screenshot">	web.server() with routes, JSON APIs, templates and static files	<img src="docs/img/app-dark.png" width="200" alt="Dark app"> <img src="docs/img/app-light.png" width="200" alt="Light app">
-graphics module: drawing, keyboard, mouse, game loop	http and json to talk to the internet	ui module: themes, accent colours, rounded widgets, frameless windows
+
+
+GAMES
+
+graphics module: drawing, keyboard, mouse, game loop
+Screenshot: docs/img/game.png
+
+
+WEBSITES
+
+web.server() with routes, JSON APIs, templates and static files
+http and json to talk to the internet
+
+
+DESKTOP APPS
+
+ui module: themes, accent colours, rounded widgets, frameless windows
+Screenshots: docs/img/app-dark.png and docs/img/app-light.png
+
+
 File → New Project creates a working Game, Website, Desktop App or Console program to start from.
 
-What you get
-The language. Indentation-based, readable, with functions (default and named arguments, recursion), classes, arrays, maps, tuples, try / catch, optional type annotations, and helpful error messages that say how to fix the problem.
 
-FLINT Studio. A dark, modern IDE with its own title bar, tabs, explorer, search, live error checking, an output panel with input, and a startup/exit animation with a jingle you can turn off.
+## What you get
 
-Editor intelligence on background threads. Context-aware completions (player. lists that object's fields and methods), function signatures as you type, go-to-definition, and warnings for unused variables and imports or accidental global shadowing. It is static analysis, not AI.
+- The language. Indentation-based, readable, with functions (default and named arguments, recursion), classes, arrays, maps, tuples, try / catch, optional type annotations, and helpful error messages that say how to fix the problem.
 
-Batteries included. math · strings · filesystem · time · json · http · web · graphics · ui · audio · windows.
+- FLINT Studio. A dark, modern IDE with its own title bar, tabs, explorer, search, live error checking, an output panel with input, and a startup/exit animation with a jingle you can turn off.
 
-windows module. Real Win32 calls: OS version, CPU, memory, processes, screen resolution, environment variables, launching programs and native windows.
+- Editor intelligence on background threads. Context-aware completions (player. lists that object's fields and methods), function signatures as you type, go-to-definition, and warnings for unused variables and imports or accidental global shadowing. It is static analysis, not AI.
 
-Installer and CLI. flint run, flint new, flint repl, flint doctor, flint studio.
+- Batteries included. math, strings, filesystem, time, json, http, web, graphics, ui, audio, windows.
 
-An interactive guide with quests and progress tracking in docs/guide (also in Studio: Help → Interactive Guide). Every example in it is executed by the test suite.
+- windows module. Real Win32 calls: OS version, CPU, memory, processes, screen resolution, environment variables, launching programs and native windows.
 
-Status (honest)
+- Installer and CLI. flint run, flint new, flint repl, flint doctor, flint studio.
+
+- An interactive guide with quests and progress tracking in docs/guide (also in Studio: Help → Interactive Guide). Every example in it is executed by the test suite.
+
+
+## Status (honest)
+
 FLINT is alpha. It runs on a tree-walking interpreter written in Python, which is fast enough for games, tools and small websites but is not a native compiler.
 
-Works today	Not yet
-Language, interpreter, REPL, CLI	Native/LLVM compilation
-Studio IDE, templates, installer	Debugger with breakpoints
-web, http, json, graphics, ui, time, windows, audio (Windows)	Package manager, class inheritance, threads
-Windows 10/11 x64	macOS / Linux builds of Studio<br>(the language and CLI run anywhere with Python)
-Building from source
+Works today:
+- Language, interpreter, REPL, CLI
+- Studio IDE, templates, installer
+- web, http, json, graphics, ui, time, windows, audio (Windows)
+- Windows 10/11 x64
+
+Not yet:
+- Native/LLVM compilation
+- Debugger with breakpoints
+- Package manager, class inheritance, threads
+- macOS / Linux builds of Studio (the language and CLI run anywhere with Python)
+
+
+## Building from source
+
 FLINT itself has no dependencies, only Python 3.10+ with tkinter.
 
 git clone https://github.com/Sil0vgg/FLINT-STUDIO.git
 cd FLINT-STUDIO
-python -m flint run examples/tour.FLINT     # run a program
-python -m flint.studio                      # open the IDE
-python -m unittest discover -s tests -v     # run the tests
+python -m flint run examples/tour.FLINT
+python -m flint.studio
+python -m unittest discover -s tests -v
+
 To build FLINTStudio.exe, flint.exe and the installer on Windows, double-click build_windows.bat. It installs PyInstaller and Pillow, runs the tests, builds everything and (with Inno Setup, installed via winget if missing) produces release\FLINTInstaller.exe.
 
-Project layout
+
+## Project layout
+
 flint/            the language: lexer, parser, interpreter, stdlib
   libs/           web, http, json, time, audio, graphics and ui modules
   winapi.py       the windows module (ctypes + Win32)
@@ -101,8 +137,13 @@ tests/            unit, GUI, web and guide tests
 docs/             reference docs and the interactive guide
 installer/        Inno Setup script and wizard artwork
 tools/            icon / jingle / guide generators
-Contributing
+
+
+## Contributing
+
 Ideas, bug reports and pull requests are very welcome. Start with CONTRIBUTING.md. Be kind: see the Code of Conduct.
 
-License
+
+## License
+
 MIT
