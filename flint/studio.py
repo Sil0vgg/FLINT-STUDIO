@@ -779,14 +779,43 @@ class Studio:
             pass
         self.root.after(25, self.poll)
 
-    def finish(self, code):
+        def finish(self, code):
         txt = "".join(self.out_text)
-        m = re.search(r"error: (.*)\n\s+--> (.*):(\d+)(?:\n\s+hint: (.*))?", txt)
-        if m and code != 0:
-            self.run_problem = (self.run_file, int(m.group(3)), m.group(1) + (f"   — {m.group(4)}" if m.group(4) else ""))
+
+        # Normalize Windows and Unix line endings before parsing.
+        txt = txt.replace("\r\n", "\n").replace("\r", "\n")
+
+        pattern = (
+            r"error: (.*)\n"
+            r"\s+--> (.*):(\d+)"
+            r"(?:\n\s+hint: (.*))?"
+        )
+
+        match = re.search(pattern, txt)
+
+        if match and code != 0:
+            message = match.group(1)
+
+            if match.group(4):
+                message += f"   — {match.group(4)}"
+
+            self.run_problem = (
+                self.run_file,
+                int(match.group(3)),
+                message
+            )
+
             self.refresh_problems()
-        self.out_write(f"\nProcess exited with code {code} ({time.time() - self.t0:.2f}s)\n", "ok" if code == 0 else "err")
-        self.status("Finished" if code == 0 else "Failed"); self.btn_run.retext("▶  Run"); self.proc = None
+
+        self.out_write(
+            f"\nProcess exited with code {code} "
+            f"({time.time() - self.t0:.2f}s)\n",
+            "ok" if code == 0 else "err"
+        )
+
+        self.status("Finished" if code == 0 else "Failed")
+        self.btn_run.retext("▶  Run")
+        self.proc = None
 
     def stop(self):
         if self.proc and self.proc.poll() is None:
